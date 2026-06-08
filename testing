@@ -1,0 +1,124 @@
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+local isMobile =
+	UserInputService.TouchEnabled and
+	not UserInputService.KeyboardEnabled
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TestingUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+local MainFrame = Instance.new("Frame")
+MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+if isMobile then
+	MainFrame.Size = UDim2.new(0.8, 0, 0.5, 0)
+else
+	MainFrame.Size = UDim2.fromOffset(300, 260)
+end
+
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 8)
+Corner.Parent = MainFrame
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 35)
+Title.BackgroundTransparency = 1
+Title.Text = "Testing Panel"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+Title.Parent = MainFrame
+
+-- Feature Toggle
+local Toggle = Instance.new("TextButton")
+Toggle.Size = UDim2.new(0.9, 0, 0, 35)
+Toggle.Position = UDim2.new(0.05, 0, 0, 50)
+Toggle.Text = "Feature: OFF"
+Toggle.Parent = MainFrame
+
+local featureEnabled = false
+
+Toggle.MouseButton1Click:Connect(function()
+	featureEnabled = not featureEnabled
+	Toggle.Text = featureEnabled and "Feature: ON" or "Feature: OFF"
+end)
+
+-- FOV
+local FOVLabel = Instance.new("TextLabel")
+FOVLabel.Size = UDim2.new(0.4, 0, 0, 30)
+FOVLabel.Position = UDim2.new(0.05, 0, 0, 95)
+FOVLabel.BackgroundTransparency = 1
+FOVLabel.TextColor3 = Color3.new(1,1,1)
+FOVLabel.Text = "FOV"
+FOVLabel.Parent = MainFrame
+
+local FOVBox = Instance.new("TextBox")
+FOVBox.Size = UDim2.new(0.45, 0, 0, 30)
+FOVBox.Position = UDim2.new(0.5, 0, 0, 95)
+FOVBox.Text = "90"
+FOVBox.Parent = MainFrame
+
+-- Smoothness
+local SmoothLabel = Instance.new("TextLabel")
+SmoothLabel.Size = UDim2.new(0.4, 0, 0, 30)
+SmoothLabel.Position = UDim2.new(0.05, 0, 0, 135)
+SmoothLabel.BackgroundTransparency = 1
+SmoothLabel.TextColor3 = Color3.new(1,1,1)
+SmoothLabel.Text = "Smoothness"
+SmoothLabel.Parent = MainFrame
+
+local SmoothBox = Instance.new("TextBox")
+SmoothBox.Size = UDim2.new(0.45, 0, 0, 30)
+SmoothBox.Position = UDim2.new(0.5, 0, 0, 135)
+SmoothBox.Text = "0.50"
+SmoothBox.Parent = MainFrame
+
+-- PC Only: Free Cursor
+if not isMobile then
+	local FreeCursorButton = Instance.new("TextButton")
+	FreeCursorButton.Size = UDim2.new(0.9, 0, 0, 35)
+	FreeCursorButton.Position = UDim2.new(0.05, 0, 0, 175)
+	FreeCursorButton.Text = "Free Cursor: OFF"
+	FreeCursorButton.Parent = MainFrame
+
+	local freeCursorEnabled = false
+
+	FreeCursorButton.MouseButton1Click:Connect(function()
+		freeCursorEnabled = not freeCursorEnabled
+
+		if freeCursorEnabled then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+			FreeCursorButton.Text = "Free Cursor: ON"
+		else
+			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+			FreeCursorButton.Text = "Free Cursor: OFF"
+		end
+	end)
+end
+
+-- Status
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(0.9, 0, 0, 30)
+
+if isMobile then
+	Status.Position = UDim2.new(0.05, 0, 0.75, 0)
+else
+	Status.Position = UDim2.new(0.05, 0, 0.85, -10)
+end
+
+Status.BackgroundTransparency = 1
+Status.TextColor3 = Color3.fromRGB(200, 200, 200)
+Status.Text = "Status: Ready"
+Status.Parent = MainFrame
